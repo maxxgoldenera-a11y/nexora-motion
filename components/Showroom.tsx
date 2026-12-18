@@ -3,6 +3,7 @@
 import { useState } from "react";
 import Navbar from "./Navbar";
 import Hero from "./Hero";
+import Intro from "./Intro";
 import Collection from "./Collection";
 import VehicleDetail from "./VehicleDetail";
 import Gallery from "./Gallery";
@@ -23,6 +24,7 @@ export default function Showroom() {
       <Navbar />
       <main>
         <Hero />
+        <Intro />
         <Collection
           activeId={activeId}
           onOpen={(id) => {

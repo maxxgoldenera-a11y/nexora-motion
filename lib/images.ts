@@ -13,4 +13,5 @@ export const photos = {
   red: unsplash("_TOD6rYQ48I"),
   blackRed: unsplash("aTX_bRaOZnA"),
   taillight: unsplash("Hf3DDEXNdxY"),
+  gt3rs: unsplash("DiPCRcx4OMQ"),
 };

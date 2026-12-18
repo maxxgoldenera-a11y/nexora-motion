@@ -120,7 +120,7 @@ export default function Hero() {
             <a href="#koleksi" className="btn-primary">
               Explore Collection
             </a>
-            <a href="#tentang" className="btn-ghost">
+            <a href="#intro" className="btn-ghost">
               Discover More
             </a>
           </div>

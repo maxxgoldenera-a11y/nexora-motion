@@ -53,6 +53,10 @@ body {
   .btn-ghost {
     @apply inline-flex min-h-[52px] items-center justify-center gap-2 border border-bone/40 px-8 text-xs font-medium uppercase tracking-[0.18em] text-bone transition-colors duration-300 ease-luxe hover:border-bone;
   }
+  .num {
+    font-variant-numeric: tabular-nums;
+    letter-spacing: -0.03em;
+  }
   .label {
     @apply text-xs font-medium uppercase tracking-[0.3em] text-mute;
   }
