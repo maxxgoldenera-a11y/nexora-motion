@@ -13,20 +13,20 @@ html {
 }
 
 body {
-  background: #000000;
-  color: #f3f2ee;
+  background: #08090B;
+  color: #F3F3F0;
   overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
 }
 
 ::selection {
-  background: #2b6bff;
+  background: #367BFF;
   color: #ffffff;
 }
 
 :focus-visible {
-  outline: 2px solid #6f9bff;
+  outline: 2px solid #7aa4ff;
   outline-offset: 3px;
 }
 
@@ -48,9 +48,12 @@ body {
     @apply mx-auto w-full max-w-[1400px] px-5 sm:px-8 lg:px-12;
   }
   .btn-primary {
-    @apply inline-flex min-h-[48px] items-center justify-center gap-2 bg-volt px-7 text-sm font-medium text-white transition-colors duration-300 ease-luxe hover:bg-volt-soft;
+    @apply inline-flex min-h-[52px] items-center justify-center gap-2 bg-volt px-8 text-xs font-medium uppercase tracking-[0.18em] text-white transition-colors duration-300 ease-luxe hover:bg-volt-soft;
   }
   .btn-ghost {
-    @apply inline-flex min-h-[48px] items-center justify-center gap-2 border border-charcoal-line px-7 text-sm font-medium text-bone transition-colors duration-300 ease-luxe hover:border-bone;
+    @apply inline-flex min-h-[52px] items-center justify-center gap-2 border border-bone/40 px-8 text-xs font-medium uppercase tracking-[0.18em] text-bone transition-colors duration-300 ease-luxe hover:border-bone;
+  }
+  .label {
+    @apply text-xs font-medium uppercase tracking-[0.3em] text-mute;
   }
 }

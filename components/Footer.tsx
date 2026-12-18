@@ -24,27 +24,35 @@ export default function Footer() {
             </ul>
           </nav>
 
-          <div>
-            <p className="text-sm text-mute">Hubungi</p>
-            <ul className="mt-4 space-y-1">
-              <li>
-                <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[40px] items-center transition-colors duration-300 hover:text-volt-soft">
-                  WhatsApp
-                </a>
-              </li>
-              <li>
-                <a href={`mailto:${site.email}`} className="inline-flex min-h-[40px] items-center break-all transition-colors duration-300 hover:text-volt-soft">
-                  {site.email}
-                </a>
-              </li>
-            </ul>
-          </div>
+          {(site.whatsapp || site.email) && (
+            <div>
+              <p className="text-sm text-mute">Hubungi</p>
+              <ul className="mt-4 space-y-1">
+                {site.whatsapp && (
+                  <li>
+                    <a href={`https://wa.me/${site.whatsapp}`} target="_blank" rel="noopener noreferrer" className="inline-flex min-h-[40px] items-center transition-colors duration-300 hover:text-volt-soft">
+                      WhatsApp
+                    </a>
+                  </li>
+                )}
+                {site.email && (
+                  <li>
+                    <a href={`mailto:${site.email}`} className="inline-flex min-h-[40px] items-center break-all transition-colors duration-300 hover:text-volt-soft">
+                      {site.email}
+                    </a>
+                  </li>
+                )}
+              </ul>
+            </div>
+          )}
 
-          <div className="lg:col-span-2">
-            <p className="text-sm text-mute">Showroom</p>
-            <p className="mt-4 max-w-sm leading-relaxed">{site.address}</p>
-            <p className="mt-2 max-w-sm text-sm leading-relaxed text-mute">{site.hours}</p>
-          </div>
+          {site.address && (
+            <div className="lg:col-span-2">
+              <p className="text-sm text-mute">Showroom</p>
+              <p className="mt-4 max-w-sm leading-relaxed">{site.address}</p>
+              {site.hours && <p className="mt-2 max-w-sm text-sm leading-relaxed text-mute">{site.hours}</p>}
+            </div>
+          )}
         </div>
 
         <div className="mt-16 flex flex-col gap-6 border-t border-charcoal-line pt-8 text-sm text-mute md:flex-row md:items-center md:justify-between">

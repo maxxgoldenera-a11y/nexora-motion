@@ -11,11 +11,11 @@ const sora = Sora({
 export const metadata: Metadata = {
   title: "NEXORA MOTION | Beyond The Drive.",
   description:
-    "Showroom otomotif mewah NEXORA MOTION. Koleksi supercar pilihan, spesifikasi lengkap, dan layanan inquiry pribadi.",
+    "NEXORA MOTION: pengalaman otomotif sinematik. Koleksi supercar pilihan, spesifikasi lengkap, dan private inquiry.",
 };
 
 export const viewport: Viewport = {
-  themeColor: "#000000",
+  themeColor: "#08090B",
   width: "device-width",
   initialScale: 1,
 };

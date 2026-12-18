@@ -59,10 +59,15 @@ export default function Contact({ vehicleId, onVehicleChange }: Props) {
     setStatus({ type: "ok", text: "Aplikasi email dibuka dengan pesan yang sudah terisi. Tekan kirim di sana." });
   }
 
+  const hasWa = Boolean(site.whatsapp);
+  const hasEmail = Boolean(site.email);
+  const configured = hasWa || hasEmail;
+
   const channels = [
-    { icon: MessageCircle, label: "WhatsApp", value: site.phoneDisplay, href: `https://wa.me/${site.whatsapp}` },
-    { icon: Mail, label: "Email", value: site.email, href: `mailto:${site.email}` },
-    { icon: Phone, label: "Telepon", value: site.phoneDisplay, href: `tel:+${site.whatsapp}` },
+    ...(hasWa
+      ? [{ icon: MessageCircle, label: "WhatsApp", value: `+${site.whatsapp}`, href: `https://wa.me/${site.whatsapp}` }]
+      : []),
+    ...(hasEmail ? [{ icon: Mail, label: "Email", value: site.email, href: `mailto:${site.email}` }] : []),
   ];
 
   return (
@@ -77,39 +82,45 @@ export default function Contact({ vehicleId, onVehicleChange }: Props) {
             membalas secepat mungkin pada jam kerja.
           </p>
 
-          <ul className="mt-12 divide-y divide-charcoal-line border-y border-charcoal-line">
-            {channels.map(({ icon: Icon, label, value, href }) => (
-              <li key={label}>
-                <a
-                  href={href}
-                  target={href.startsWith("http") ? "_blank" : undefined}
-                  rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
-                  className="group flex min-h-[64px] items-center gap-4 py-4"
-                >
-                  <Icon size={20} className="shrink-0 text-volt-soft" />
+          {(channels.length > 0 || site.address) && (
+            <ul className="mt-12 divide-y divide-charcoal-line border-y border-charcoal-line">
+              {channels.map(({ icon: Icon, label, value, href }) => (
+                <li key={label}>
+                  <a
+                    href={href}
+                    target={href.startsWith("http") ? "_blank" : undefined}
+                    rel={href.startsWith("http") ? "noopener noreferrer" : undefined}
+                    className="group flex min-h-[64px] items-center gap-4 py-4"
+                  >
+                    <Icon size={20} className="shrink-0 text-volt-soft" />
+                    <span className="flex flex-col">
+                      <span className="text-sm text-mute">{label}</span>
+                      <span className="break-all transition-colors duration-300 group-hover:text-volt-soft">{value}</span>
+                    </span>
+                  </a>
+                </li>
+              ))}
+              {site.address && (
+                <li className="flex gap-4 py-4">
+                  <MapPin size={20} className="mt-0.5 shrink-0 text-volt-soft" />
                   <span className="flex flex-col">
-                    <span className="text-sm text-mute">{label}</span>
-                    <span className="break-all transition-colors duration-300 group-hover:text-volt-soft">{value}</span>
+                    <span className="text-sm text-mute">Showroom</span>
+                    <span>{site.address}</span>
+                    {site.hours && <span className="mt-1 text-sm text-mute">{site.hours}</span>}
                   </span>
-                </a>
-              </li>
-            ))}
-            <li className="flex gap-4 py-4">
-              <MapPin size={20} className="mt-0.5 shrink-0 text-volt-soft" />
-              <span className="flex flex-col">
-                <span className="text-sm text-mute">Showroom</span>
-                <span>{site.address}</span>
-                <span className="mt-1 text-sm text-mute">{site.hours}</span>
-              </span>
-            </li>
-          </ul>
+                </li>
+              )}
+            </ul>
+          )}
         </div>
 
         <form
           noValidate
           onSubmit={(e) => {
             e.preventDefault();
-            sendWhatsApp();
+            if (hasWa) sendWhatsApp();
+            else if (hasEmail) sendEmail();
+            else setStatus({ type: "error", text: "Kanal inquiry belum dikonfigurasi oleh pemilik situs." });
           }}
           className="lg:col-span-7"
         >
@@ -171,14 +182,30 @@ export default function Contact({ vehicleId, onVehicleChange }: Props) {
             {status?.text}
           </p>
 
-          <div className="mt-4 flex flex-col gap-3 sm:flex-row">
-            <button type="submit" className="btn-primary sm:flex-1">
-              Kirim lewat WhatsApp
-            </button>
-            <button type="button" onClick={sendEmail} className="btn-ghost sm:flex-1">
-              Kirim lewat email
-            </button>
-          </div>
+          {configured ? (
+            <div className="mt-4 flex flex-col gap-3 sm:flex-row">
+              {hasWa && (
+                <button type="submit" className="btn-primary sm:flex-1">
+                  Kirim lewat WhatsApp
+                </button>
+              )}
+              {hasEmail && (
+                <button
+                  type={hasWa ? "button" : "submit"}
+                  onClick={hasWa ? sendEmail : undefined}
+                  className={`${hasWa ? "btn-ghost" : "btn-primary"} sm:flex-1`}
+                >
+                  Kirim lewat email
+                </button>
+              )}
+            </div>
+          ) : (
+            <p className="mt-4 border border-charcoal-line p-4 text-sm leading-relaxed text-mute">
+              Kanal inquiry belum dikonfigurasi. Pemilik situs perlu mengisi
+              nomor WhatsApp atau email di pengaturan situs sebelum formulir ini
+              bisa dipakai.
+            </p>
+          )}
         </form>
       </div>
     </section>

@@ -9,18 +9,18 @@ const config: Config = {
   theme: {
     extend: {
       colors: {
-        // Palet NEXORA MOTION
-        black: "#000000",
+        // Palet NEXORA MOTION (Cinematic Automotive Luxury)
+        black: "#08090B", // Obsidian Black
         charcoal: {
-          DEFAULT: "#121316",
-          light: "#1a1c21",
-          line: "#2a2d34",
+          DEFAULT: "#17191F", // Deep Charcoal
+          light: "#1f222a",
+          line: "#2b2e37",
         },
-        bone: "#f3f2ee",
-        mute: "#8b8f98",
+        bone: "#F3F3F0", // Soft Ivory
+        mute: "#858791", // Muted Gray
         volt: {
-          DEFAULT: "#2b6bff",
-          soft: "#6f9bff",
+          DEFAULT: "#367BFF", // Electric Blue
+          soft: "#7aa4ff",
         },
       },
       fontFamily: {
